@@ -23,9 +23,12 @@ def main():
     report.parent.mkdir(exist_ok=True)
     with report.open("w", newline="", encoding="utf-8") as destination:
         writer = csv.writer(destination)
-        writer.writerow(["date", "revenue_cad", "units_sold"])
+        writer.writerow(["date", "revenue_cad", "units_sold", "avg_unit_price"])
         for date, day in sorted(totals.items()):
-            writer.writerow([date, f"{day['revenue_cad']:.2f}", day["units_sold"]])
+            revenue = day["revenue_cad"]
+            units = day["units_sold"]
+            avg_unit_price = revenue / units if units else Decimal(0)
+            writer.writerow([date, f"{revenue:.2f}", units, f"{avg_unit_price:.2f}"])
 
 
 if __name__ == "__main__":
