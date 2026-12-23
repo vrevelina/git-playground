@@ -19,10 +19,11 @@ def daily_sales(rows):
 
 
 def main():
-    with open("sales.csv", newline="", encoding="utf-8") as source:
+    base_dir = Path(__file__).resolve().parent
+    with (base_dir / "sales.csv").open(newline="", encoding="utf-8") as source:
         totals = daily_sales(csv.DictReader(source))
 
-    report = Path("output/daily_sales.csv")
+    report = base_dir / "output" / "daily_sales.csv"
     report.parent.mkdir(exist_ok=True)
     with report.open("w", newline="", encoding="utf-8") as destination:
         writer = csv.writer(destination)
