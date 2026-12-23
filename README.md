@@ -17,4 +17,5 @@ The sample data should produce this report.
 date,revenue_cad,units_sold,avg_unit_price
 2026-12-01,12.50,3,4.17
 2026-12-02,14.00,4,3.50
+2026-12-03,20.50,5,4.10
 ```
