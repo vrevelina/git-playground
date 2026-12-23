@@ -28,7 +28,7 @@ def main():
             revenue = day["revenue_cad"]
             units = day["units_sold"]
             avg_unit_price = revenue / units if units else Decimal(0)
-            writer.writerow([date, f"{revenue:.2f}", units, f"{avg_unit_price:.2f}"])
+            writer.writerow([date, f"{revenue:.2f}", units, f"{avg_unit_price:.4f}"])
 
 
 if __name__ == "__main__":
